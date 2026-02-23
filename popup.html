@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Maps Scraper</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="header-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#4ade80"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h1>Maps Scraper</h1>
+      <span class="subtitle">Google Maps Data Extractor</span>
+    </div>
+  </div>
+
+  <!-- Status Bar -->
+  <div class="status-bar" id="statusBar">
+    <div class="status-dot" id="statusDot"></div>
+    <span id="statusText">Checking page...</span>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="stats-row" id="statsRow" style="display:none">
+    <div class="stat-card">
+      <div class="stat-number" id="resultCount">0</div>
+      <div class="stat-label">Results Found</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" id="fieldCount">9</div>
+      <div class="stat-label">Fields Captured</div>
+    </div>
+  </div>
+
+  <!-- Main Action -->
+  <div class="actions">
+    <button class="btn btn-primary" id="scrapeBtn">
+      <span class="btn-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M9.5 3A6.5 6.5 0 0116 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 019.5 16 6.5 6.5 0 013 9.5 6.5 6.5 0 019.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span id="scrapeBtnText">Start Scraping</span>
+      <div class="spinner" id="spinner" style="display:none"></div>
+    </button>
+
+    <button class="btn btn-success" id="downloadBtn" disabled>
+      <span class="btn-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M5 20h14v-2H5v2zm7-18L5.33 9h3.84v6h5.66V9h3.84L12 2z" fill="currentColor"/>
+        </svg>
+      </span>
+      Download Excel
+    </button>
+  </div>
+
+  <!-- Progress Message -->
+  <div class="message-area" id="messageArea" style="display:none">
+    <p id="messageText"></p>
+  </div>
+
+  <!-- Fields Preview -->
+  <div class="fields-section">
+    <div class="fields-label">Captured Fields</div>
+    <div class="fields-list">
+      <span class="field-tag">Name</span>
+      <span class="field-tag">Category</span>
+      <span class="field-tag">Rating</span>
+      <span class="field-tag">Reviews</span>
+      <span class="field-tag">Address</span>
+      <span class="field-tag">Phone</span>
+      <span class="field-tag">Website</span>
+      <span class="field-tag">Status</span>
+      <span class="field-tag">Maps URL</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    Open Google Maps → Search → Scrape → Export
+  </div>
+
+  <script src="lib/xlsx.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
